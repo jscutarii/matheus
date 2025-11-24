@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedido Especial - Star Wars</title>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Fundo estrelado animado */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 200%; height: 200%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: stars 30s linear infinite;
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    @keyframes stars {
+      from { transform: translate(0,0); }
+      to { transform: translate(-500px,-500px); }
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(0,0,0,0.7);
+      position: fixed;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #222;
+      backdrop-filter: blur(6px);
+    }
+
+    nav .logo {
+      font-size: 1.9rem;
+      font-weight: bold;
+      color: #ffe81f;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    nav ul { display: flex; gap: 25px; list-style: none; }
+    nav ul li {
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+    nav ul li:hover { color: #ffe81f; }
+
+    /* HERO CINEMÁTICO */
+    .hero {
+      height: 90vh;
+      background: url('https://lumiere-a.akamaihd.net/v1/images/sw-backgrounds-33_6d45f4c6.jpeg?download=1');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      color: #ffe81f;
+      text-shadow: 0 0 25px #000;
+      animation: fadeIn 2.5s ease;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      opacity: 0.9;
+      animation: fadeIn 3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CONTEÚDO */
+    .container { max-width: 1200px; margin: auto; padding: 20px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 35px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.75);
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #ffe81f55;
+      box-shadow: 0 0 25px #ffe81f33;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 30px #ffe81f66;
+    }
+
+    .card h2 {
+      color: #ffe81f;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+    }
+
+    /* UPLOAD */
+    .photo-upload input {
+      width: 100%;
+      background: #111;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ffe81f;
+      color: #ffe81f;
+      margin-bottom: 10px;
+    }
+
+    .preview {
+      width: 100%;
+      height: 220px;
+      border: 2px dashed #ffe81f;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1rem;
+      color: #ffe81f;
+      overflow: hidden;
+    }
+
+    .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    textarea {
+      width: 100%;
+      height: 160px;
+      padding: 12px;
+      background: #0a0a0a;
+      border: 1px solid #ffe81f;
+      color: #ffe81f;
+      border-radius: 8px;
+      resize: none;
+      margin-top: 15px;
+    }
+
+    /* FINAL */
+    .final {
+      text-align: center;
+      font-size: 3rem;
+      margin: 90px 0 70px;
+      font-weight: bold;
+      color: #ffe81f;
+      text-shadow: 0 0 20px #ffe81f;
+      animation: pulse 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <script>
+    function previewImage(input, target) {
+      const file = input.files[0];
+      const preview = document.getElementById(target);
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.innerHTML = `<img src="${reader.result}">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">STAR WARS</div>
+   
+  </nav>
+
+  <section class="hero">
+    <h1>Que a Força Esteja Conosco</h1>
+    <p>Uma jornada especial através da nossa galáxia</p>
+  </section>
+
+  <div class="container">
+    <div class="grid">
+         <div class="card">
+<section>
+    <h2> Como tudo começou</h2>
+
+    <!-- FOTO 1 -->
+      
+    <div class="foto-box">
+        <img src="primeira.jpg" width="200" alt="Foto 1">
+    </div>
+
+    <p>No início era só um acólito até eu descobrir que você me chamou no início de tudo, "Quando que você vai ser coroinha aqui comigo?", lá em 2018, nossa amizade começou e nunca imaginei que chegariamos tão longe.</p>
+</section>
+</div>
+<div class="card">
+      <section>
+    <h2>Os melhores momentos</h2>
+
+    <!-- FOTO 2 -->
+    <div class="foto-box">
+        <img src="segunda.jpg" width="250" alt="Foto 2">
+    </div>
+
+    <p>De uns 3 anos para cá a gente foi ficando cada vez mais próximo, nossa amizade se fortaleceu, você virou quase meu melhor amigo, alguém que eu confio de olhos fechados, sei que se eu precisar, posso te ligar num sabádo as 9h da manhã e você vai me ajudar.</p>
+</section>
+</div>
+<div class="card">
+<section>
+    <h2>Chegando ao fim</h2>
+<img src="última.jpg" width="300" alt="">
+    <p>Acho que agora você já entendeu tudo, passamos por muitas fases, fomos muito felizes, você me escutando sempre e me ensinando, agora como catequista você só está me ensinando mais sobre maturidade e sobre a fé.</p>
+</section>
+</div>
+    </div>
+  </div>
+
+  <div class="final">Matheus, aceita ser meu padrinho?</div>
+
+</body>
+</html>
